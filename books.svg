@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 190">
+<defs>
+<linearGradient id="a" x2=".85" y2=".5"><stop stop-color="#9cbfff"/><stop offset="1" stop-color="#497fff"/></linearGradient>
+<linearGradient id="b" x2="0" y2="1"><stop stop-color="#5399ff"/><stop offset="1" stop-color="#2159dd"/></linearGradient>
+<linearGradient id="p" x2=".15" y2="1"><stop stop-color="#b5cdf7"/><stop offset=".6" stop-color="white"/><stop offset="1" stop-color="#e3ecff"/></linearGradient>
+<filter id="s" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+<g id="book">
+<path fill="url(#b)" d="M-88 4Q-98 20-86 30L15 63Q21 65 28 62L103 31Q108 29 105 23L103 2Z"/>
+<path fill="url(#p)" d="M20 38L101 6Q97 16 102 26L22 59Q15 49 20 38"/>
+<path fill="url(#a)" d="M-88 4L-8-27Q-2-30 6-27L103 2Q110 5 102 9L26 41Q20 44 13 41Z"/>
+<path fill="url(#b)" d="M-88 4L20 42Q14 50 23 63L-87 30Q-100 20-88 4"/>
+<path stroke="#fff" opacity=".46" stroke-width="4" d="M-73 12q-5 6 0 16m8-13q-5 6 0 15"/>
+</g></defs>
+<ellipse cx="157" cy="152" rx="91" ry="14" fill="#85abf1" opacity=".33" filter="url(#s)"/>
+<use href="#book" transform="translate(151 104) rotate(-6)"/>
+<use href="#book" transform="translate(156 76) scale(-.94 .93)"/>
+<use href="#book" transform="translate(149 47) rotate(4) scale(.93)"/>
+<path fill="#fff" opacity=".88" d="M118 48l38-15 45 11-38 16z"/>
+<path fill="#ffb546" d="M201 82l15-6 3 32-9-4-7 10z"/>
+<path fill="#77a6ff" d="M47 29q1 13 13 14-12 1-13 14-1-13-13-14 12-1 13-14M268 101q1 9 9 10-8 1-9 10-1-9-9-10 8-1 9-10"/>
+<circle cx="254" cy="30" r="6" fill="#ffca63"/><circle cx="29" cy="112" r="4" fill="#adcaff"/></svg>

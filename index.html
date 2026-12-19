@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="192.png"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#3276f9"><title>스터디온 · 나의 강의 플래너</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="row wrap"><strong><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#377bff"/><path fill="#bfdcff" d="M6 9q6 0 10 3v14q-4-3-10-3"/><path fill="white" d="M28 8q-6 0-10 4v14q4-3 10-3"/></svg>스터디온</strong><div class="row"><small id="state" role="status"></small><button id="settings"><i data-icon="gear"></i>설정</button></div></div></header>
+<main class="wrap">
+<div class="row heading"><div><div id="date"></div><h1>오늘의 학습</h1></div><button class="primary" id="add"><i data-icon="plus"></i>강의 추가</button></div>
+<section id="hero"><div id="stats"></div><img src="books.svg" alt=""></section>
+<div class="grid">
+<section><div class="row"><h2>내 강의</h2><div class="tabs" id="filters"></div></div><div id="courses"></div></section>
+<section><div class="row"><h2>학습 기록</h2><div class="tabs" id="views"></div></div><div id="history"></div></section>
+</div></main>
+<dialog id="editor"><form id="form">
+<div class="row"><h2 id="title"></h2><button type="button" aria-label="닫기" data-close>✕</button></div>
+<label>강의 이름<input name="course" placeholder="강의 이름을 입력하세요" maxlength="80" required pattern=".*\S.*"></label>
+<div class="pair"><label>전체 강의 수<input name="total" type="number" required min="1" max="999999" inputmode="numeric"></label><label>수강한 강의 수<input name="base" type="number" required min="0" value="0" inputmode="numeric"></label></div>
+<small>수강 수를 늘리면 기존 진도에만 반영돼요. 줄이면 최근 기록부터 차감돼요.</small>
+<label>목표 완강일<input name="due" type="date" min="1000-01-01" max="9999-12-31" required></label>
+<label>학습 가능한 요일</label><div id="days"></div>
+<div class="row actions"><button id="remove" type="button">삭제</button><button class="primary" id="save">저장</button></div>
+</form></dialog>
+<dialog id="prefs"><div class="row"><h2>데이터 설정</h2><button data-close aria-label="닫기">✕</button></div>
+<button id="copy" hidden>비밀 링크 복사</button><p id="notice">이 브라우저에만 저장돼요. 다른 기기로 옮기거나 브라우저 데이터를 지우기 전에 백업해 주세요.</p>
+<button id="backup" class="primary">백업 파일 다운로드</button><button id="restore">백업 파일 복원</button><input hidden type="file" id="file" accept=".json"></dialog>
+<script src="plan.js"></script><script src="config.js"></script><script src="sync.js"></script><script src="app.js"></script></html>
+
