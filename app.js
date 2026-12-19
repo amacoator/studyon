@@ -62,6 +62,7 @@ function historyView(){
  document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selected=+b.dataset.day;historyView();$('history').querySelector('details').open=true})
 }
 function edit(i){
+ if(i<0&&!cloud&&!confirm('현재 기기 저장 모드입니다. 이 강의는 다른 기기와 동기화되지 않아요. 동기화하려면 취소 후 전용 링크를 열어 주세요. 이 기기에만 등록할까요?'))return
  editing=i
  const c=list[i]
  $('title').textContent=c?'강의 수정':'강의 추가'
@@ -126,4 +127,5 @@ function refresh(){if(today()!==date){selected=day(today());render()}}
 setInterval(refresh,15000);window.addEventListener('focus',refresh)
 window.addEventListener('storage',e=>{if(!cloud&&e.key===key){$('editor').close();read();render()}})
 boot()
+
 
