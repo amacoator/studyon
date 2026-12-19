@@ -31,11 +31,12 @@ function render(){
  const {left,count,diff,slots,pace,goal,remaining}=p[i]
  if(finished!==!left)return ''
  const tag=!left?'완강':diff===0?'D-Day':diff>0?'D-'+diff:'D+'+(-diff)
- const info=!left?'수강 완료':!slots?'일정 재설정 필요 · '+left+'강 남음':goal?'오늘 '+goal+'강 · '+(remaining?remaining+'강 남음':'목표 달성'):'오늘 휴식 · 학습일당 '+pace+'강'
+ const info=!left?'수강 완료':!slots?'목표일 또는 학습 요일을 조정해 주세요':!goal?'오늘은 휴식일 · 학습일마다 '+pace+'강':remaining?'목표일까지 완강하려면<br><mark>오늘 '+remaining+'강'+(remaining<goal?' 더':'')+' 수강</mark>':'<mark>오늘 목표 달성!</mark>'
+ const detail=left&&goal&&slots?'<small>오늘 목표 '+goal+'강 중 '+p[i].now+'강 완료</small>':''
  return `<article><div class="row"><b>${escapeName(c.course)}</b><button aria-label="강의 수정" data-edit="${i}">${icon('edit')}</button></div>
  <small>${c.due} · <mark>${tag}</mark></small>
  <div class="row progress"><small>총 ${c.total}강 · 완료 ${count}강 · 남은 ${left}강</small><mark>${percent(count,c.total)}%</mark></div>${bar(percent(count,c.total))}
- <div class="row controls"><span>${info}</span><button data-minus="${i}" ${count?'':'disabled'}>−1강</button><button class="primary" data-plus="${i}" ${left?'':'disabled'}>+1강</button></div></article>`
+ <div class="row controls"><div class="daily">${info}${detail}</div><button data-minus="${i}" ${count?'':'disabled'}>−1강</button><button class="primary" data-plus="${i}" ${left?'':'disabled'}>+1강</button></div></article>`
  }).join('')||`<div class="empty"><div>${icon(finished?'check':'play')}</div><b>${finished?'아직 완강한 강의가 없어요':list.length?'모든 강의를 완강했어요':'등록된 강의가 없어요'}</b>${finished?'':'<button id="first">'+icon('plus')+' 강의 추가하기</button>'}</div>`
  if($('first'))$('first').onclick=()=>edit(-1)
  historyView()
