@@ -44,10 +44,23 @@ async function pushData(next){
 function boot(){
  read();render()
  window.addEventListener('hashchange',()=>location.reload())
- if(!cloud){state('기기 저장');return}
+ function connect(){
+ const raw=prompt('카카오톡 메시지 전체를 복사해 붙여넣으세요. 기존 기기 기록은 그대로 남고 자동으로 합쳐지지 않아요.')
+ if(!raw)return
+ const code=raw.match(/(?:#|%23|^)([a-f0-9]{64})(?![a-f0-9])/i)
+ if(!code)return alert('전용 코드가 없어요. 보내는 분에게 설정에서 비밀 링크를 다시 복사해 달라고 해 주세요.')
+ location.hash=code[1].toLowerCase()
+ }
+ $('connect').onclick=connect
+ if(!cloud){
+ state('기기 저장')
+ $('connect').hidden=false
+ $('notice').textContent='이 기기에만 저장 중이에요. 다른 기기와 동기화하려면 전용 링크로 연결하세요.'
+ return
+ }
  $('notice').textContent='링크를 가진 사람은 누구나 기록을 읽고 변경할 수 있어요. 개인 기기에서만 사용하세요.'
  if(!/^[a-f0-9]{64}$/.test(token)||!/^https:\/\/[a-z0-9.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(databaseURL)){
- state('연결 설정 필요');return
+ state('연결 설정 필요');connect.hidden=false;return
  }
  $('copy').hidden=false
  $('copy').onclick=async()=>{
@@ -59,3 +72,4 @@ function boot(){
  document.addEventListener('visibilitychange',pull)
  window.addEventListener('focus',pull)
 }
+
