@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id), key=storageKey, f=$('form').elements
 let list=[], date=today(), selected=day(date), month=false, finished=false, editing=-1
-const paths={plus:'M12 5v14M5 12h14',gear:'M10 2h4l.8 2.6 2 .9 2.6-.9 2 3.6-2 2v3.6l2 2-2 3.6-2.6-.9-2 .9L14 22h-4l-.8-2.6-2-.9-2.6.9-2-3.6 2-2v-3.6l-2-2 2-3.6 2.6.9 2-.9Z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',play:'M3 6Q3 4 5 4H19Q21 4 21 6V17Q21 19 19 19H5Q3 19 3 17Z M10 8.5l5 3-5 3Z',edit:'M4 16L17 3l4 4L8 20l-5 1Z M14 6l4 4',calendar:'M3 5h18v16H3Z M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2',check:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7',chart:'M4 20v-6m7 6V9m7 11V4'}
+const paths={clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',plus:'M12 5v14M5 12h14',gear:'M10 2h4l.8 2.6 2 .9 2.6-.9 2 3.6-2 2v3.6l2 2-2 3.6-2.6-.9-2 .9L14 22h-4l-.8-2.6-2-.9-2.6.9-2-3.6 2-2v-3.6l-2-2 2-3.6 2.6.9 2-.9Z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',play:'M3 6Q3 4 5 4H19Q21 4 21 6V17Q21 19 19 19H5Q3 19 3 17Z M10 8.5l5 3-5 3Z',edit:'M4 16L17 3l4 4L8 20l-5 1Z M14 6l4 4',calendar:'M3 5h18v16H3Z M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2',check:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7',chart:'M4 20v-6m7 6V9m7 11V4'}
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
 document.querySelectorAll('i').forEach(i=>i.outerHTML=icon(i.dataset.icon))
 const escapeName=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;')
@@ -23,7 +23,7 @@ function render(){
  date=today()
  const p=list.map(c=>plan(c,date)), total=sum(list.map(c=>c.total)), count=sum(p.map(x=>x.count)), rate=percent(count,total)
  $('date').textContent=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'})
- $('stats').innerHTML=[['calendar','오늘 목표',sum(p.map(x=>x.goal)),'강'],['check','오늘 완료',sum(p.map(x=>x.now)),'강'],['chart','전체 진도율',rate,'%']].map(([k,label,n,u])=>'<div><span>'+icon(k)+label+'</span><strong>'+n+'<em>'+u+'</em></strong></div>').join('')+bar(rate)
+ $('stats').innerHTML=[['calendar','오늘 목표',sum(p.map(x=>x.goal)),'강'],['check','오늘 완료',sum(p.map(x=>x.now)),'강'],['clock','오늘 남은 강의',sum(p.map(x=>x.remaining)),'강'],['chart','전체 진도율',rate,'%']].map(([k,label,n,u])=>'<div><span>'+icon(k)+label+'</span><strong>'+n+'<em>'+u+'</em></strong></div>').join('')+bar(rate)
  const complete=p.filter(x=>!x.left).length
  tabs('filters',['수강 중 '+(list.length-complete),'완강 '+complete],finished,v=>finished=v)
  tabs('views',['주간','달력'],month,v=>{month=v;selected=day(date)})
@@ -126,3 +126,4 @@ function refresh(){if(today()!==date){selected=day(today());render()}}
 setInterval(refresh,15000);window.addEventListener('focus',refresh)
 window.addEventListener('storage',e=>{if(!cloud&&e.key===key){$('editor').close();read();render()}})
 boot()
+
