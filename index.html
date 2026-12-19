@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest?v=7"><link rel="apple-touch-icon" href="192.png"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#3276f9"><title>뚜터디온 · 나의 학습 플래너</title>
-<link rel="stylesheet" href="v7-style.css">
+<link rel="stylesheet" href="v8-style.css">
 <header><div class="row wrap"><strong><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#377bff"/><path fill="#bfdcff" d="M6 9q6 0 10 3v14q-4-3-10-3"/><path fill="white" d="M28 8q-6 0-10 4v14q4-3 10-3"/></svg>뚜터디온</strong><div class="row"><small id="state" role="status"></small><button id="settings"><i data-icon="gear"></i>설정</button></div></div></header>
 <main class="wrap">
-<div class="row heading"><div><div id="date"></div><h1>오늘의 학습</h1></div><button class="primary" id="add"><i data-icon="plus"></i>강의 추가</button></div>
-<div class="tabs" id="types"></div><section id="hero"><div id="stats"></div><img src="books.svg" alt=""></section>
+<div class="row heading"><div><div id="date"></div><h1>오늘의 학습</h1></div><button class="primary" id="add"><i data-icon="plus"></i>학습 추가</button></div>
+<section id="hero"><div id="stats"></div><img src="books.svg" alt=""></section>
 <div class="grid">
-<section><div class="row"><h2>내 계획</h2><div class="tabs" id="filters"></div></div><div id="courses"></div></section>
-<section><div class="row"><h2>학습 기록</h2><div class="tabs" id="views"></div></div><div id="history"></div></section>
+<section><div class="row"><h2>내 학습</h2><div class="tabs" id="filters"></div></div><div id="courses"></div></section>
+<section><div class="row"><h2>학습 기록</h2><div class="tabs" id="views"></div></div><div id="logs" class="tabs"></div><div id="history"></div></section>
 </div></main>
-<dialog id="editor"><form id="form">
+<dialog id="choose"><div class="row"><h2>학습 추가</h2><button data-close aria-label="닫기">✕</button></div><button id="lecture">강의 추가</button><button id="workbook">문제집 추가</button></dialog><dialog id="editor"><form id="form">
 <div class="row"><h2 id="title"></h2><button type="button" aria-label="닫기" data-close>✕</button></div>
 <label><span id="nameLabel"></span><input name="course" placeholder="강의 이름을 입력하세요" maxlength="80" required pattern=".*\S.*"></label>
 <div class="pair"><label><span id="totalLabel"></span><input name="total" type="number" required min="1" max="999999" inputmode="numeric"></label><label><span id="baseLabel"></span><input name="base" type="number" required min="0" value="0" inputmode="numeric"></label></div>
@@ -22,7 +22,7 @@
 <dialog id="prefs"><div class="row"><h2>데이터 설정</h2><button data-close aria-label="닫기">✕</button></div>
 <button id="connect" hidden>전용 링크로 연결</button><button id="copy" hidden>비밀 링크 복사</button><p id="notice">이 브라우저에만 저장돼요. 다른 기기로 옮기거나 브라우저 데이터를 지우기 전에 백업해 주세요.</p>
 <button id="backup" class="primary">백업 파일 다운로드</button><button id="restore">백업 파일 복원</button><input hidden type="file" id="file" accept=".json"></dialog>
-<script src="v7-plan.js"></script><script src="config.js"></script><script src="sync.js?v=6"></script><script src="v7-app.js"></script></html>
+<script src="v7-plan.js"></script><script src="config.js"></script><script src="sync.js?v=6"></script><script src="v8-app.js"></script></html>
 
 
 
