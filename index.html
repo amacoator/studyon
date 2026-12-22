@@ -75,7 +75,7 @@ input[type=date]{min-width:0;min-height:46px;appearance:none}
 #dailyWin [hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){#dailyWin[open]{animation:winIn .3s ease-out}@keyframes winIn{from{opacity:0;transform:translateY(15px) scale(.96)}}}
 #goalBar{margin:12px 0 0;background:white;border-radius:14px;padding:9px 14px;border:1px solid #e4ebf4}#setGoal{color:#2464d5;background:#edf4ff;font-size:13px;flex:none}#goalStatus{font-size:13px;color:#425776}#goalDialog{max-height:88dvh;overflow:auto}#goalDialog h3{font-size:15px;color:#2464d5;margin:16px 0 0}.goalRow{display:flex;gap:9px;align-items:center;margin:8px 0}.goalRow span{display:block;flex:1;overflow-wrap:anywhere}.goalRow small{display:block;font-weight:400;margin-top:4px}.goalRow input{width:94px;margin:0}#confirmGoal{width:100%}#goalDialog p{font-size:14px}
-@media(max-width:600px){#goalBar{gap:5px;padding:8px}#goalStatus{font-size:12px}.goalRow input{font-size:16px;width:73px}#dock{padding-bottom:env(safe-area-inset-bottom)}main.wrap{padding-bottom:calc(82px + env(safe-area-inset-bottom))}}</style>
+@media(max-width:600px){#goalBar{gap:5px;padding:8px}#goalStatus{font-size:12px}.goalRow input{font-size:16px;width:73px}#dock{padding-bottom:env(safe-area-inset-bottom)}main.wrap{padding-bottom:calc(82px + env(safe-area-inset-bottom))}}.goalRow small{flex-shrink:0}.goalRow span{min-width:0}#goalDialog{overscroll-behavior:contain}#goalRows h3{border-bottom:1px solid #eaf0f7;padding-bottom:6px}</style>
 <header><div class="row wrap"><strong><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#377bff"/><path fill="#bfdcff" d="M6 9q6 0 10 3v14q-4-3-10-3"/><path fill="white" d="M28 8q-6 0-10 4v14q4-3 10-3"/></svg>뚜터디온</strong><div class="row"><small id="state" role="status">연결 중</small><button id="settings"><i data-icon="gear"></i>설정</button></div></div></header>
 <main class="wrap">
 <div class="row heading"><div><div id="date"></div><h1>오늘의 학습</h1></div><button class="primary" id="add"><i data-icon="plus"></i>학습 추가</button></div>
@@ -201,8 +201,14 @@ function validMeta(meta){
  if(!g)return true
  return Array.isArray(g.won)&&Array.isArray(g.objects)&&g.objects.every(o=>Number.isInteger(o.id)&&Number.isFinite(o.x)&&Number.isFinite(o.y))&&Array.isArray(g.coupon)&&g.coupon.every(o=>Number.isSafeInteger(o.num)&&Number.isInteger(o.id))&&Number.isInteger(g.coins)&&g.inv&&Object.entries(g.inv).every(([id,n])=>/^([0-9]+)$/.test(id)&&Number.isSafeInteger(n))
 }
-var extra=JSON.parse(localStorage.getItem(storageKey+'.extras')||'{}')
+function withWelcome(meta){
+ const garden=meta.garden||{day:1,won:[],coins:0,inv:{},objects:[],coupon:[],usedDraw:0,lessons:0,pages:0,miss:false,moved:false}
+ if(garden.welcome3)return meta
+ return {...meta,garden:{...garden,coins:garden.coins+3,welcome3:true}}
+}
+var extra=withWelcome(JSON.parse(localStorage.getItem(storageKey+'.extras')||'{}'))
 function applyExtra(meta){
+ meta=withWelcome(meta)
  const changed=JSON.stringify(meta.garden)!==JSON.stringify(extra.garden)
  extra=meta
  localStorage.setItem(storageKey+'.extras',JSON.stringify(meta))
@@ -291,7 +297,13 @@ function page(i){
  else window.scrollTo(0,0)
  if(isGarden&&ready)gardenWindow().paint()
 }
-function readyGarden(){ready=true;checkReward()}
+function readyGarden(){
+ ready=true
+ const win=gardenWindow()
+ const menu=win.menu
+ win.menu=function(){menu();const el=win.document.getElementById('explain');if(el.textContent.includes('선택권'))el.textContent='처음에 선택권 3장을 받아요. 오늘 목표를 모두 달성하면 하루에 1장씩 더 받아요.'}
+ win.menu();checkReward()
+}
 async function checkReward(){if(awarding||cloud&&(!version||busy))return;
  const lock=locked()
  if(!lock||(extra.garden?.lastReward===today())||lock[0]?.alreadyDone||lock.filter(x=>x.target>0).length!==goals().length)return
@@ -337,21 +349,26 @@ function goalDialog(){
  initial=JSON.stringify(list)
  const lock=locked()
  $('goalTitle').textContent=lock?'오늘 확정한 목표':'오늘 목표 설정'
- $('goalText').textContent=lock?'오늘 자정까지 목표가 유지돼요. 새로 추가한 계획은 내일부터 설정할 수 있어요.':'추천량보다 적게 설정해도 돼요. 0은 달성 조건에서 제외하고 모두 0이면 휴식일이에요. 확정 후에는 자정까지 변경할 수 없어요.'
- let rows=''
+ $('goalText').textContent=lock?'오늘 자정까지 목표가 유지돼요. 새로 추가한 계획은 내일부터 설정할 수 있어요.':'시작 예정인 학습도 미리 설정할 수 있어요. 0은 달성 조건에서 제외하고 모두 0이면 휴식일이에요. 확정 후에는 자정까지 변경할 수 없어요.'
+ let rows='',available=0
  for(const kind of [false,true]){
- let block=''
+ let block='',count=0
  list.forEach((c,i)=>{
  if(!!c.book!==kind)return
  const p=schedule(c,openedOn),u=kind?'쪽':'강',frozen=fixed(c)
- if(lock?!frozen:(!p.left||c.start>openedOn))return
- const min=0,max=p.left+p.now
- block+='<label class="goalRow"><span>'+escapeName(c.course)+'<small>오늘 완료 '+p.now+u+(lock?'':' · 추천 '+p.goal+u)+'</small></span><input aria-label="'+(i+1)+'번째 목표" data-index="'+i+'" type="number" inputmode="numeric" min="'+min+'" max="'+max+'" required value="'+(frozen?.target??Math.max(min,p.goal))+'" '+(lock?'disabled':'')+'>'+u+'</label>'
- })
- if(block)rows+='<h3>'+(kind?'문제집':'강의')+'</h3>'+block
+ count++
+ if(!frozen&&(!p.left||lock)){
+ block+='<div class="goalRow"><span>'+escapeName(c.course)+'</span><small>'+(!p.left?'학습 완료':'내일부터 설정 가능')+'</small></div>'
+ return
  }
- $('goalRows').innerHTML=rows||'<p>시작일이 지난 미완료 학습을 먼저 추가해 주세요.</p>'
- $('confirmGoal').hidden=!!lock||!rows
+ available++
+ const min=0,max=p.left+p.now
+ block+='<label class="goalRow"><span>'+escapeName(c.course)+'<small>오늘 완료 '+p.now+u+(lock?'':c.start>openedOn?' · '+c.start+' 시작 예정':' · 추천 '+p.goal+u)+'</small></span><input aria-label="'+(i+1)+'번째 목표" data-index="'+i+'" type="number" inputmode="numeric" min="'+min+'" max="'+max+'" required value="'+(frozen?.target??Math.max(min,p.goal))+'" '+(lock?'disabled':'')+'>'+u+'</label>'
+ })
+ if(block)rows+='<h3>'+(kind?'문제집':'강의')+' '+count+'개</h3>'+block
+ }
+ $('goalRows').innerHTML=rows||'<p>강의나 문제집을 먼저 추가해 주세요.</p>'
+ $('confirmGoal').hidden=!!lock||!available
  $('goalDialog').showModal()
 }
 document.getElementById('goalForm').onsubmit=async e=>{
