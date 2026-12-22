@@ -1,14 +1,94 @@
 <!doctype html>
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest?v=7"><link rel="apple-touch-icon" href="192.png"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#3276f9"><title>뚜터디온 · 나의 학습 플래너</title>
-<link rel="stylesheet" href="v8-style.css">
-<header><div class="row wrap"><strong><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#377bff"/><path fill="#bfdcff" d="M6 9q6 0 10 3v14q-4-3-10-3"/><path fill="white" d="M28 8q-6 0-10 4v14q4-3 10-3"/></svg>뚜터디온</strong><div class="row"><small id="state" role="status"></small><button id="settings"><i data-icon="gear"></i>설정</button></div></div></header>
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#192638;font:15px/1.5 "Pretendard","Malgun Gothic",sans-serif;letter-spacing:-.035em}button,input{font:inherit;letter-spacing:inherit;color:inherit}button,strong,span,.row{display:flex;align-items:center;gap:7px}button{cursor:pointer;justify-content:center;background:none;border:0;border-radius:11px;padding:9px 13px;font-weight:600;transition:.2s}button:hover{background:#edf3fc}button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}svg{width:19px;height:19px;flex:none}header{background:white;border-bottom:1px solid #e9eef4}header .row{height:74px}header strong{font-size:22px;letter-spacing:-1.2px}header svg:first-child{width:32px;height:32px}#settings{color:#59667a;font-size:14px}#settings svg{width:19px;height:19px}.wrap{width:min(1080px,92%);margin:auto}.row{justify-content:space-between}.heading{margin:39px 0 23px;align-items:flex-end}#date,small,p,details{color:#68788d}#date{font-size:14px;font-weight:600}h1,h2{margin:0;letter-spacing:-.055em}h1{font-size:32px;margin-top:3px}h2{font-size:21px}.primary{background:#3276f9;color:white;padding:13px 20px;box-shadow:0 3px 7px #2161d719}.primary:hover{background:#2264dd}
+section,dialog{border:1px solid #e9eef5;border-radius:23px;background:white;padding:28px;box-shadow:0 4px 14px #243b6010;min-width:0}
+#hero{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(110deg,#eaf3ff,#dceaff);border:0;box-shadow:none;padding:12px 4%;min-height:208px;position:relative;overflow:hidden}#hero img{width:29%;max-height:190px}#stats{display:grid;grid-template-columns:repeat(3,1fr);width:64%;row-gap:23px}#stats>div:nth-child(2),#stats>div:nth-child(3){border-left:1px solid #ccddf4;padding-left:22%}#stats span{color:#455e80;font-weight:600}#stats svg,mark,.empty button{color:#2871f5}#stats strong{font-size:42px;line-height:1.12;align-items:baseline;margin-top:11px;gap:4px;letter-spacing:-2px;overflow-wrap:anywhere}#stats>div:first-child strong{color:#256df0}em{font:normal 600 21px sans-serif}.track{grid-column:1/-1;background:#edf1f7;border-radius:10px;height:8px;overflow:hidden}#stats .track{background:#cddff8;height:9px}.track div,.week button div{background:#4387ff;height:100%;border-radius:8px;animation:grow .45s ease-out;transform-origin:left}@keyframes grow{from{transform:scaleX(0)}}.grid{display:grid;grid-template-columns:1.52fr 1fr;gap:22px;margin:23px 0 70px;align-items:start}.tabs{display:flex;background:#f2f5f9;border-radius:11px;padding:4px}.tabs button{color:#758398;padding:6px 13px;font-size:13px;border-radius:8px}.tabs [aria-pressed=true]{background:white;color:#256df0;box-shadow:0 1px 5px #23375a18}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:314px;gap:11px;color:#445268;font-size:17px}.empty div{background:#edf4ff;color:#4c8cff;padding:17px;border-radius:24px;margin-bottom:6px}.empty svg{display:block;width:37px;height:37px}.empty button{font-size:14px;background:#eef5ff;padding:11px 17px}.empty button svg{width:17px;height:17px}
+.period{margin:16px 0 10px}.period button{font-size:21px;padding:3px 12px;color:#63758c}#current{font-size:14px;color:#374862}.week,.calendar,#days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.week button,.calendar button{flex-direction:column;padding:5px 0;color:#748299;font-size:13px;justify-content:end}.week{height:144px}.week button div{width:54%;background:#dbe8ff}.week .picked div,.week .today div{background:#377bff}.week span{width:28px;height:28px;justify-content:center;border-radius:50%}.week .picked span,.calendar .picked{background:#347afa;color:white}.calendar button{gap:0}.calendar small{height:17px}.calendar button small{color:#347afa}.calendar .picked small{color:white}.summary{border-top:1px solid #edf0f5;margin-top:16px;padding:15px 0 7px;font-weight:600}mark{background:none;font-weight:bold}details{font-size:13px}summary{cursor:pointer}p,b{overflow-wrap:anywhere}article{margin-top:20px;border-top:1px solid #edf0f5;padding-top:16px}article b{font-size:18px}article button{background:#f2f5f9}article .primary,article button{padding:9px 12px}article small{font-size:14px}.progress,.controls{margin:15px 0 8px;font-size:14px}.controls span{margin-right:auto}.controls button{flex:none}
+dialog{width:min(440px,94%);color:inherit}dialog::backdrop{background:#14233d66}label{display:block;margin:18px 0 6px;font-size:14px;font-weight:600;min-width:0}input{display:block;width:100%;background:#f6f8fb;border:1px solid #dee5ee;border-radius:10px;padding:11px;margin-top:6px;font-size:16px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}#days label{margin:0;position:relative}#days input{position:absolute;opacity:0;cursor:pointer;height:100%;margin:0}#days span{justify-content:center;padding:9px 0;border-radius:10px;margin:2px;background:#f3f5fa}#days :checked+span{background:#e3efff;color:#2267eb}#days :focus-visible+span{outline:2px solid}.actions{margin-top:20px}#remove{color:#d84343}#save{flex:1}#prefs>button{width:100%;margin-top:10px}#courses,#history,dialog[open]{animation:appear .25s}@keyframes appear{from{opacity:.55;transform:translateY(3px)}}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.wrap{max-width:680px}#stats{width:74%}#hero img{width:26%}#stats>div:not(.track):nth-child(n+2){padding-left:12%}}
+@media(max-width:620px){header .row{height:60px}header strong{font-size:19px}.heading{margin:24px 0 15px}h1{font-size:25px}#date{font-size:12px}.primary{padding:11px 14px;font-size:14px}section,dialog{padding:18px;border-radius:18px}#hero{padding:21px 14px;min-height:0}#hero img{display:none}#stats{width:100%;row-gap:17px}#stats span{font-size:12px;gap:3px}#stats svg{width:15px}#stats strong{font-size:29px;margin-top:6px}em{font-size:16px}#stats>div:not(.track):nth-child(n+2){padding-left:8%}.grid{gap:16px;margin-top:16px}.empty{min-height:225px;font-size:15px}.tabs button{padding:6px 9px}h2{font-size:18px}.controls,article small{font-size:12px}.controls button{padding:9px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+.controls .daily{margin-right:auto;font-size:13px;color:#54667f;line-height:1.6;word-break:keep-all}.daily mark{font-size:18px;display:block;line-height:1.5}.daily small{display:block;font-size:12px}.controls{align-items:center}@media(max-width:380px){.controls{flex-wrap:wrap}.controls .daily{width:100%}}
+#stats{width:73%;grid-template-columns:repeat(4,minmax(0,1fr))}
+#hero img{width:25%}
+#stats>div:not(.track):nth-child(n+2){border-left:1px solid #ccddf4;padding-left:13%}
+#stats>div:first-child strong{color:inherit}
+#stats>div:nth-child(3) strong{color:#256df0}
+#stats strong{flex-wrap:wrap}
+@media(max-width:960px){#stats{width:100%}#hero img{display:none}}
+@media(max-width:620px){#stats{grid-template-columns:repeat(2,minmax(0,1fr))}#stats>div:not(.track):nth-child(odd){padding-left:8%;border:0}#stats span{font-size:13px}}
+@media(min-width:621px) and (max-width:1100px){#stats span{font-size:13px;gap:4px}#stats>div:not(.track):nth-child(n+2){padding-left:7%}}
+
+#types{width:fit-content;background:#e9eef6;margin:0 0 14px}
+#types button{padding:9px 19px;font-size:15px}
+#types button[aria-pressed=true]{background:#3276f9;color:white}
+#editor{max-height:92dvh;overflow:auto}
+input[type=date]{min-width:0;min-height:46px;appearance:none}
+.controls.book{flex-wrap:wrap}
+.book .daily{flex:1 0 100%}
+@media(max-width:400px){header strong{font-size:16px}#settings{padding:6px}header .row{gap:4px}.tabs button{padding:6px 7px}.calendar button small{font-size:10px;letter-spacing:-1px}}
+
+#hero #stats{display:block;padding:12px 0}
+#hero #stats>div:not(.track){display:grid;grid-template-columns:1fr repeat(4,1.35fr);align-items:center;text-align:center;border:0;padding:0;color:#445e81}
+#hero #stats .track{padding:0;border:0;height:5px;margin:8px 0}
+#hero #stats .metrics{margin-top:14px}
+#hero #stats b:first-child{text-align:left}
+#hero #stats strong{justify-content:center;margin:0;letter-spacing:-1px;color:#1b2c45;font-size:29px;gap:3px;min-width:0}
+#hero #stats strong:nth-child(4){color:#2265ed}
+#hero #stats em{font-size:15px}
+#hero #stats .labels{font-size:13px}
+.cluster h3{display:flex;align-items:center;gap:8px;background:#edf4ff;color:#275dc0;border-radius:12px;padding:11px 14px;margin:22px 0 0;font-size:16px}
+.cluster h3 mark{font-size:13px;color:inherit}
+.cluster:has(.book) h3,#choose #workbook{color:#157667;background:#e8f7f2}
+.cluster:has(.book) .track div{background:#35b59e}
+.cluster article:first-of-type{border:none;padding-top:0}
+#logs{margin:16px 0 0;width:fit-content}
+#choose>button{width:100%;padding:19px;background:#edf4ff;color:#275dc0;margin-top:12px;font-size:17px}
+@media(max-width:620px){#hero #stats{padding:0}#hero #stats strong{font-size:20px;gap:1px}#hero #stats em,#hero #stats .labels{font-size:11px}#hero #stats b:first-child{font-size:12px}#filters button{padding:7px;font-size:12px}}
+@media(max-width:370px){.grid>section>.row{flex-wrap:wrap}#hero{padding:15px 9px}#hero #stats strong{font-size:17px}}
+#growth{margin-top:18px;width:100%;border-radius:19px;padding:13px 24px;background:linear-gradient(108deg,#edfaf3,#def5eb);color:#214b41;gap:21px;text-align:left;justify-content:start}
+#mini{width:72px;height:74px;object-fit:contain}
+.note{flex:1}.note b{font-size:18px}.note div{font-size:14px;margin-top:5px;color:#416756;font-weight:500}
+.meter{width:27%}.meter small{color:#33775d}.meter .track{background:#c8e5d8;margin-top:8px}.meter #green{background:#42ad71;transition:width .6s}
+#reward{padding:7px 12px;background:#ffffffb3;border-radius:12px;font-size:13px;color:#26724e}
+.arrow{font-size:25px}#dock{position:fixed;bottom:0;left:0;width:100%;display:flex;justify-content:center;background:#fff;border-top:1px solid #e3eaf1;z-index:20;box-shadow:0 -3px 18px #23364a05}
+#dock button{border-radius:0;flex-direction:column;gap:2px;width:min(180px,33%);padding:9px;font-size:12px;color:#768296}
+#dock svg{width:22px;height:22px;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.9;fill:none}
+#dock button[aria-pressed=true]{color:#3276f9}
+#garden{border:0;width:100%;height:calc(100dvh - 142px);display:block}main.wrap{padding-bottom:68px}
+
+.bloom canvas{animation:sprout 1s ease-out}@keyframes sprout{0%{transform:scale(.6)}55%{transform:scale(1.16) rotate(-6deg)}}
+@media(max-width:740px){#growth{display:grid;grid-template-columns:60px 1fr 10px;gap:5px 10px;padding:14px}#mini{grid-row:1/3;width:58px;height:60px}.note b{font-size:15px}.note div{font-size:12px;margin-top:1px}.meter{grid-column:2;width:100%;font-size:11px}.meter .track{height:5px;margin-top:3px}.arrow{grid-column:3;grid-row:1/3}#reward{display:none}#garden{height:calc(100dvh - 129px)}}
+
+
+#dailyWin{width:min(390px,92vw);margin:auto;border:none;border-radius:26px;text-align:center;padding:26px 22px 18px;background:white;color:#182f36}
+#dailyWin::backdrop{background:#112f3c66;backdrop-filter:blur(3px)}
+#dailyWin .winArt{margin:10px auto 18px;font-size:44px;line-height:84px;width:84px;border-radius:50%;background:#e5f9ed}
+#dailyWin h2{font-size:23px;margin:0}
+#dailyWin p{font-size:15px;color:#586872;line-height:1.65}
+#dailyWin .prizes{display:grid;gap:10px;background:#eefaf3;color:#147451;padding:16px;border-radius:16px;margin:18px 0;font-size:16px}
+#dailyWin button{width:100%;margin-top:6px}
+#dailyWin [hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){#dailyWin[open]{animation:winIn .3s ease-out}@keyframes winIn{from{opacity:0;transform:translateY(15px) scale(.96)}}}
+#goalBar{margin:12px 0 0;background:white;border-radius:14px;padding:9px 14px;border:1px solid #e4ebf4}#setGoal{color:#2464d5;background:#edf4ff;font-size:13px;flex:none}#goalStatus{font-size:13px;color:#425776}#goalDialog{max-height:88dvh;overflow:auto}#goalDialog h3{font-size:15px;color:#2464d5;margin:16px 0 0}.goalRow{display:flex;gap:9px;align-items:center;margin:8px 0}.goalRow span{display:block;flex:1;overflow-wrap:anywhere}.goalRow small{display:block;font-weight:400;margin-top:4px}.goalRow input{width:94px;margin:0}#confirmGoal{width:100%}#goalDialog p{font-size:14px}
+@media(max-width:600px){#goalBar{gap:5px;padding:8px}#goalStatus{font-size:12px}.goalRow input{font-size:16px;width:73px}#dock{padding-bottom:env(safe-area-inset-bottom)}main.wrap{padding-bottom:calc(82px + env(safe-area-inset-bottom))}}</style>
+<header><div class="row wrap"><strong><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#377bff"/><path fill="#bfdcff" d="M6 9q6 0 10 3v14q-4-3-10-3"/><path fill="white" d="M28 8q-6 0-10 4v14q4-3 10-3"/></svg>뚜터디온</strong><div class="row"><small id="state" role="status">연결 중</small><button id="settings"><i data-icon="gear"></i>설정</button></div></div></header>
 <main class="wrap">
 <div class="row heading"><div><div id="date"></div><h1>오늘의 학습</h1></div><button class="primary" id="add"><i data-icon="plus"></i>학습 추가</button></div>
-<section id="hero"><div id="stats"></div><img src="books.svg" alt=""></section>
+<section id="hero"><div id="stats"></div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMTAgMTkwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iYSIgeDI9Ii44NSIgeTI9Ii41Ij48c3RvcCBzdG9wLWNvbG9yPSIjOWNiZmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNDk3ZmZmIi8+PC9saW5lYXJHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJiIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM1Mzk5ZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMTU5ZGQiLz48L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InAiIHgyPSIuMTUiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYjVjZGY3Ii8+PHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0id2hpdGUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlM2VjZmYiLz48L2xpbmVhckdyYWRpZW50Pgo8ZmlsdGVyIGlkPSJzIiB4PSItNTAlIiB5PSItNTAlIiB3aWR0aD0iMjAwJSIgaGVpZ2h0PSIyMDAlIj48ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSI3Ii8+PC9maWx0ZXI+CjxnIGlkPSJib29rIj4KPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTS04OCA0US05OCAyMC04NiAzMEwxNSA2M1EyMSA2NSAyOCA2MkwxMDMgMzFRMTA4IDI5IDEwNSAyM0wxMDMgMloiLz4KPHBhdGggZmlsbD0idXJsKCNwKSIgZD0iTTIwIDM4TDEwMSA2UTk3IDE2IDEwMiAyNkwyMiA1OVExNSA0OSAyMCAzOCIvPgo8cGF0aCBmaWxsPSJ1cmwoI2EpIiBkPSJNLTg4IDRMLTgtMjdRLTItMzAgNi0yN0wxMDMgMlExMTAgNSAxMDIgOUwyNiA0MVEyMCA0NCAxMyA0MVoiLz4KPHBhdGggZmlsbD0idXJsKCNiKSIgZD0iTS04OCA0TDIwIDQyUTE0IDUwIDIzIDYzTC04NyAzMFEtMTAwIDIwLTg4IDQiLz4KPHBhdGggc3Ryb2tlPSIjZmZmIiBvcGFjaXR5PSIuNDYiIHN0cm9rZS13aWR0aD0iNCIgZD0iTS03MyAxMnEtNSA2IDAgMTZtOC0xM3EtNSA2IDAgMTUiLz4KPC9nPjwvZGVmcz4KPGVsbGlwc2UgY3g9IjE1NyIgY3k9IjE1MiIgcng9IjkxIiByeT0iMTQiIGZpbGw9IiM4NWFiZjEiIG9wYWNpdHk9Ii4zMyIgZmlsdGVyPSJ1cmwoI3MpIi8+Cjx1c2UgaHJlZj0iI2Jvb2siIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1MSAxMDQpIHJvdGF0ZSgtNikiLz4KPHVzZSBocmVmPSIjYm9vayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTU2IDc2KSBzY2FsZSgtLjk0IC45MykiLz4KPHVzZSBocmVmPSIjYm9vayIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQ5IDQ3KSByb3RhdGUoNCkgc2NhbGUoLjkzKSIvPgo8cGF0aCBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuODgiIGQ9Ik0xMTggNDhsMzgtMTUgNDUgMTEtMzggMTZ6Ii8+CjxwYXRoIGZpbGw9IiNmZmI1NDYiIGQ9Ik0yMDEgODJsMTUtNiAzIDMyLTktNC03IDEweiIvPgo8cGF0aCBmaWxsPSIjNzdhNmZmIiBkPSJNNDcgMjlxMSAxMyAxMyAxNC0xMiAxLTEzIDE0LTEtMTMtMTMtMTQgMTItMSAxMy0xNE0yNjggMTAxcTEgOSA5IDEwLTggMS05IDEwLTEtOS05LTEwIDgtMSA5LTEwIi8+CjxjaXJjbGUgY3g9IjI1NCIgY3k9IjMwIiByPSI2IiBmaWxsPSIjZmZjYTYzIi8+PGNpcmNsZSBjeD0iMjkiIGN5PSIxMTIiIHI9IjQiIGZpbGw9IiNhZGNhZmYiLz48L3N2Zz4K" alt=""></section>
+
+<div id="goalBar" class="row"><small id="goalStatus"></small><button id="setGoal" onclick="goalDialog()">오늘 목표 설정</button></div><button id="growth" onclick="page(1)">
+<canvas width=204 height=210 id="mini"></canvas>
+<div class="note"><b>더윤이의 작은 정원</b><div id="msg"></div></div>
+<div class="meter"><div class="row"><b id="leaf"></b><small id="ratio"></small></div><div class="track"><div id="green"></div></div></div>
+<div id="reward"></div><b class="arrow">›</b></button>
 <div class="grid">
 <section><div class="row"><h2>내 학습</h2><div class="tabs" id="filters"></div></div><div id="courses"></div></section>
-<section><div class="row"><h2>학습 기록</h2><div class="tabs" id="views"></div></div><div id="logs" class="tabs"></div><div id="history"></div></section>
+<section><div class="row"><h2 id="recordHead">학습 기록</h2><div class="tabs" id="views"></div></div><div id="logs" class="tabs"></div><div id="history"></div></section>
 </div></main>
 <dialog id="choose"><div class="row"><h2>학습 추가</h2><button data-close aria-label="닫기">✕</button></div><button id="lecture">강의 추가</button><button id="workbook">문제집 추가</button></dialog><dialog id="editor"><form id="form">
 <div class="row"><h2 id="title"></h2><button type="button" aria-label="닫기" data-close>✕</button></div>
@@ -20,12 +100,459 @@
 <div class="row actions"><button id="remove" type="button">삭제</button><button class="primary" id="save">저장</button></div>
 </form></dialog>
 <dialog id="prefs"><div class="row"><h2>데이터 설정</h2><button data-close aria-label="닫기">✕</button></div>
-<button id="connect" hidden>전용 링크로 연결</button><button id="copy" hidden>비밀 링크 복사</button><p id="notice">이 브라우저에만 저장돼요. 다른 기기로 옮기거나 브라우저 데이터를 지우기 전에 백업해 주세요.</p>
-<button id="backup" class="primary">백업 파일 다운로드</button><button id="restore">백업 파일 복원</button><input hidden type="file" id="file" accept=".json"></dialog>
-<script src="v7-plan.js"></script><script src="config.js"></script><script src="sync.js?v=6"></script><script src="v8-app.js"></script></html>
+<button id="connect" hidden>전용 링크로 연결</button><button id="copy" hidden>비밀 링크 복사</button><p id="notice">백업과 복원은 학습 기록에만 적용돼요.</p>
+<p id="goalHelp" hidden>확정한 목표를 보호하기 위해 자정까지 학습 복원과 초기화가 잠겨 있어요.</p><button id="backup" class="primary">백업 파일 다운로드</button><button id="restore">백업 파일 복원</button><input hidden type="file" id="file" accept=".json"></dialog>
+<dialog id="goalDialog"><form id="goalForm"><div class="row"><h2 id="goalTitle"></h2><button type="button" onclick="$('goalDialog').close()">닫기</button></div><p id="goalText"></p><div id="goalRows"></div><p>모두 달성하면 잎 1개와 선택권 1장을 하루 한 번 받아요.</p><button type="button" onclick="showWin(true)">축하 팝업 미리보기</button><button class="primary" id="confirmGoal">오늘 목표 확정</button></form></dialog>
+<iframe hidden title="더윤이의 작은 정원" id="garden"></iframe>
+<nav id="dock"><button onclick="page(0)" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>학습</button><button onclick="page(1)"><svg viewBox="0 0 24 24"><path d="M12 21v-7Q2 15 2 5q10 0 10 9 0-11 10-11 0 10-10 10M7 21h10"/></svg>정원</button><button onclick="page(2)"><svg viewBox="0 0 24 24"><path d="M3 5h18v16H3Z M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg>기록</button></nav>
+<dialog id="dailyWin" aria-labelledby="winTitle">
+<small id="previewNote">미리보기 · 실제 보상은 지급되지 않아요</small>
+<div class="winArt" aria-hidden="true">🌱</div>
+<h2 id="winTitle">🎉 오늘의 목표 달성!</h2>
+<p>더윤이, 오늘도 해냈어요!<br>꾸준히 노력하는 당신이 정말 멋져요.</p>
+<div class="prizes"><b>🍃 잎 1개 추가</b><b>🎟️ 아이템 선택권 1장 지급</b></div>
+<button class="primary" id="openGarden" onclick="$('dailyWin').close();page(1)">정원 꾸미러 가기</button>
+<button onclick="$('dailyWin').close()">닫기</button>
+</dialog>
+<script src="config.js"></script><script>
+const slot='studyon.link.'+location.pathname.replace(/index\.html$/,'')
+const token=location.hash.slice(1)||localStorage.getItem(slot)||''
+const cloud=!!token, storageKey=cloud?slot+'.'+token:'studyon.v1'
+const endpoint=databaseURL.replace(/\/$/,'')+'/plans/'+token+'.json'
+let version='',busy=false,serial=0
+const state=s=>$('state').textContent=s
+function accept(data,v){
+ const meta=Array.isArray(data)?{}:data.extra
+ if(!Array.isArray(data))data=data.list
+ if(!meta||!validMeta(meta)||!valid(data)||!v)throw Error()
+ version=v
+ list=data
+ applyExtra(meta)
+ try{localStorage.setItem(storageKey,JSON.stringify(data));localStorage.setItem(slot,token)}catch{}
+ state('동기화됨')
+ render();setTimeout(checkReward,0)
+}
+async function pull(){
+ if(busy||document.hidden||$('editor').open||$('prefs').open)return
+ const id=++serial
+ try{
+ const r=await fetch(endpoint,{headers:{'X-Firebase-ETag':'true'},cache:'no-store',signal:AbortSignal.timeout(9000)})
+ if(!r.ok)throw Error()
+ const raw=await r.json(),v=r.headers.get('etag')
+ if(id!==serial||$('editor').open||$('prefs').open)return
+ if(v!==version||!version)accept(raw===null?[]:JSON.parse(raw),v)
+ else state('동기화됨')
+ }catch{if(id===serial)state('연결 확인 필요')}
+}
+async function pushData(next,meta=extra){
+ if(!version||busy){alert('연결을 확인하고 동기화 후 다시 시도하세요.');return false}
+ busy=true;serial++;state('저장 중')
+ document.body.inert=true
+ try{
+ const r=await fetch(endpoint,{method:'PUT',headers:{'If-Match':version,'Content-Type':'application/json','X-Firebase-ETag':'true'},body:JSON.stringify(JSON.stringify({list:next,extra:meta})),signal:AbortSignal.timeout(12000)})
+ if(r.status===412){
+ $('editor').close();$('prefs').close()
+ alert('다른 기기에서 먼저 저장했어요. 최신 기록을 확인한 뒤 다시 입력해 주세요.')
+ return false
+ }
+ if(!r.ok)throw Error()
+ accept({list:next,extra:meta},r.headers.get('etag')||'refresh')
+ return true
+ }catch{state('저장 확인 필요');alert('저장을 확인하지 못했어요. 새로고침해서 기록을 확인해 주세요.');return false}
+ finally{busy=false;document.body.inert=false;setTimeout(pull,100)}
+}
+function boot(){
+ read();render()
+ window.addEventListener('hashchange',()=>location.reload())
+ function connect(){
+ const raw=prompt('카카오톡 메시지 전체를 복사해 붙여넣으세요. 기존 기기 기록은 그대로 남고 자동으로 합쳐지지 않아요.')
+ if(!raw)return
+ const code=raw.match(/(?:#|%23|^)([a-f0-9]{64})(?![a-f0-9])/i)
+ if(!code)return alert('전용 코드가 없어요. 보내는 분에게 설정에서 비밀 링크를 다시 복사해 달라고 해 주세요.')
+ location.hash=code[1].toLowerCase()
+ }
+ $('connect').onclick=connect
+ if(!cloud){
+ state('기기 저장')
+ $('connect').hidden=false
+ $('notice').textContent='이 기기에만 저장 중이에요. 다른 기기와 동기화하려면 전용 링크로 연결하세요.'
+ return
+ }
+ $('notice').textContent='링크를 가진 사람은 누구나 기록을 읽고 변경할 수 있어요. 개인 기기에서만 사용하세요.'
+ if(!/^[a-f0-9]{64}$/.test(token)||!/^https:\/\/[a-z0-9.-]+\.(firebaseio\.com|firebasedatabase\.app)\/?$/.test(databaseURL)){
+ state('연결 설정 필요');connect.hidden=false;return
+ }
+ $('copy').hidden=false
+ $('copy').onclick=async()=>{
+ const url=location.href.split('#')[0]+'#'+token
+ try{await navigator.clipboard.writeText(url);$('copy').textContent='복사했어요'}catch{prompt('비밀 링크',url)}
+ }
+ state('연결 중');pull()
+ setInterval(pull,15000)
+ document.addEventListener('visibilitychange',pull)
+ window.addEventListener('focus',pull)
+}
+
+
+
+function validMeta(meta){
+ const g=meta.garden
+ if(meta.targets&&(!Array.isArray(meta.targets)||!meta.targets.every(x=>typeof x.id==='string'&&Number.isSafeInteger(x.target)&&x.target>=0)))return false
+ if(!g)return true
+ return Array.isArray(g.won)&&Array.isArray(g.objects)&&g.objects.every(o=>Number.isInteger(o.id)&&Number.isFinite(o.x)&&Number.isFinite(o.y))&&Array.isArray(g.coupon)&&g.coupon.every(o=>Number.isSafeInteger(o.num)&&Number.isInteger(o.id))&&Number.isInteger(g.coins)&&g.inv&&Object.entries(g.inv).every(([id,n])=>/^([0-9]+)$/.test(id)&&Number.isSafeInteger(n))
+}
+var extra=JSON.parse(localStorage.getItem(storageKey+'.extras')||'{}')
+function applyExtra(meta){
+ const changed=JSON.stringify(meta.garden)!==JSON.stringify(extra.garden)
+ extra=meta
+ localStorage.setItem(storageKey+'.extras',JSON.stringify(meta))
+ if(ready&&changed)gardenWindow().restoreGarden(meta.garden)
+}
+async function persist(next,meta){
+ if(cloud)return pushData(next,meta)
+ localStorage.setItem(key,JSON.stringify(next));list=next;applyExtra(meta);render();return true
+}
+async function saveGarden(garden){
+ if(JSON.stringify(garden)===JSON.stringify(extra.garden))return
+ if(!await persist(list,{...extra,garden}))gardenWindow().restoreGarden(extra.garden)
+}
+window.addEventListener('storage',e=>{if(e.key===storageKey+'.extras'){read();applyExtra(JSON.parse(e.newValue||'{}'));render()}})
+
+const names='일월화수목금토', pad=n=>String(n).padStart(2,'0')
+function today(){
+ const d=new Date()
+ return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-')
+}
+const day=s=>Date.parse(s+'T00:00:00Z')/86400000
+const iso=n=>new Date(n*86400000).toISOString().split('T')[0]
+const weekday=n=>new Date(n*86400000).getUTCDay()
+const sum=a=>a.reduce((x,y)=>x+y,0)
+const done=c=>c.base+sum(Object.values(c.log))
+function schedule(c,date){
+ const start=Math.max(day(date),day(c.start||date)), diff=day(c.due)-day(date), count=done(c), now=c.log[date]||0
+ const left=c.total-count, length=Math.max(0,day(c.due)-start+1)
+ let slots=Math.floor(length/7)*c.days.length
+ for(let i=0;i<length%7;i++) if(c.days.includes(weekday(start+i))) slots++
+ const pace=Math.ceil((left+now)/Math.max(slots,1))
+ const goal=start===day(date)&&c.days.includes(weekday(start))?pace:0
+ return {diff,count,now,left,slots,pace,goal,remaining:Math.max(0,goal-now)}
+}
+function subtract(c,n){
+ for(const k of Object.keys(c.log).sort().reverse()){
+  const v=Math.min(n,c.log[k])
+  c.log[k]-=v
+  if(!c.log[k]) delete c.log[k]
+  n-=v
+  if(!n) return
+ }
+ c.base-=n
+}
+function valid(list){
+ const date=s=>typeof s==='string'&&/^[1-9]\d{3}-\d\d-\d\d$/.test(s)&&Number.isFinite(day(s))&&iso(day(s))===s
+ const num=n=>Number.isInteger(n)&&n>=0&&n<=999999
+ return Array.isArray(list)&&list.every(c=>c&&typeof c.course==='string'&&c.course.trim()&&c.course.length<=80&&num(c.total)&&c.total&&num(c.base)&&date(c.due)&&(c.start===undefined||(date(c.start)&&c.start<=c.due))&&(c.book===undefined||typeof c.book==="boolean")&&Array.isArray(c.days)&&c.days.length&&new Set(c.days).size===c.days.length&&c.days.every(n=>num(n)&&n<7)&&c.log&&typeof c.log==='object'&&!Array.isArray(c.log)&&Object.entries(c.log).every(([k,v])=>date(k)&&num(v))&&done(c)<=c.total)
+}
+
+var ready=false,awarding=false
+const gardenWindow=()=>document.getElementById('garden').contentWindow
+function goals(){return list.map(c=>plan(c,today())).filter(v=>v.goal>0)}
+function message(){
+ const a=goals(),rate=a.length?sum(a.map(v=>Math.min(1,v.now/v.goal)))/a.length:0
+ if(!a.length)return '오늘은 푹 쉬어도 괜찮아요.'
+ if(rate===1)return '오늘도 해냈어요! 정말 멋져요.'
+ if(rate>=.8)return '조금만 더 힘내요!'
+ if(rate>=.5)return '벌써 절반이나 해냈어요!'
+ if(rate)return '오늘도 멋진 시작이에요!'
+ const yesterday=iso(day(today())-1)
+ if(localStorage.getItem(storageKey+'.unfinished')===yesterday)return '어제의 노력도 차곡차곡 쌓이고 있어요.'
+ return '오늘도 천천히 시작해 볼까요?'
+}
+function syncCard(){
+ $('msg').textContent=message()
+ if(ready)gardenWindow().document.getElementById('encourage').textContent=message()
+ const a=goals()
+ if(a.some(x=>x.remaining))localStorage.setItem(storageKey+'.unfinished',today())
+ else if(localStorage.getItem(storageKey+'.unfinished')===today())localStorage.removeItem(storageKey+'.unfinished')
+}
+function card(days,n,tickets,draws,c,species){
+ const m=$('mini').getContext('2d')
+ m.clearRect(0,0,204,210);m.drawImage(c,0,0,204,210)
+ $('leaf').textContent=species+' · 잎 '+n+' / 20'
+ $('ratio').textContent=n*5+'%'
+ $('green').style.width=n*5+'%'
+ $('reward').textContent=draws?'선물 뽑기 '+draws+'회':'선택권 '+tickets+'장'
+}
+function page(i){
+ const isGarden=i===1
+ document.querySelector('main').hidden=isGarden
+ $('garden').hidden=!isGarden
+ Array.from($('dock').children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ if(i===2)document.getElementById('recordHead').closest('section').scrollIntoView({block:'center'})
+ else window.scrollTo(0,0)
+ if(isGarden&&ready)gardenWindow().paint()
+}
+function readyGarden(){ready=true;checkReward()}
+async function checkReward(){if(awarding||cloud&&(!version||busy))return;
+ const lock=locked()
+ if(!lock||(extra.garden?.lastReward===today())||lock[0]?.alreadyDone||lock.filter(x=>x.target>0).length!==goals().length)return
+ const a=goals()
+ if(!a.length||a.some(x=>x.remaining>0))return
+ if(!ready)return
+ awarding=false
+ const freshReward=gardenWindow().receive(today())
+ if(!freshReward)return
+ awarding=true
+ try{if(!await persist(list,{...extra,garden:freshReward})){gardenWindow().restoreGarden(extra.garden);return}}finally{awarding=false}
+ $('growth').classList.remove('bloom');void $('growth').offsetWidth;$('growth').classList.add('bloom')
+ showWin(false)
+ setTimeout(()=>gardenWindow().report(),1200)
+}
+
+function showWin(preview){
+ $('previewNote').hidden=!preview
+ $('openGarden').hidden=preview
+ $('dailyWin').showModal()
+}
+
+function lockKey(){return storageKey+'.goal.'+today()}
+function locked(){return extra.date===today()?extra.targets:null}
+function fixed(c){return locked()?.find(x=>x.id===c.goalId)}
+function plan(c,d){
+ const p=schedule(c,d),lock=locked()
+ if(!lock||d!==today())return p
+ const goal=lock.find(x=>x.id===c.goalId)?.target||0
+ return {...p,goal,remaining:Math.max(0,goal-p.now)}
+}
+function goalBar(){
+ const lock=locked()
+ $('setGoal').textContent=lock?'확정 내역':'오늘 목표 설정'
+ $('goalStatus').textContent=lock?(lock.every(x=>!x.target)?"오늘은 휴식일 · 내일 다시 설정":lock[0]?.alreadyDone?"확정 전 달성 · 오늘 보상 없음":(extra.garden?.lastReward===today())?'오늘 보상 지급 완료 · 내일 다시 설정':'오늘 목표 확정 · 자정까지 변경 불가'):'추천량을 확인하고 오늘 목표를 확정해 주세요.'
+ $('restore').disabled=!!lock
+
+ $('goalHelp').hidden=!lock
+}
+let openedOn,initial
+function goalDialog(){
+ openedOn=today()
+ initial=JSON.stringify(list)
+ const lock=locked()
+ $('goalTitle').textContent=lock?'오늘 확정한 목표':'오늘 목표 설정'
+ $('goalText').textContent=lock?'오늘 자정까지 목표가 유지돼요. 새로 추가한 계획은 내일부터 설정할 수 있어요.':'추천량보다 적게 설정해도 돼요. 0은 달성 조건에서 제외하고 모두 0이면 휴식일이에요. 확정 후에는 자정까지 변경할 수 없어요.'
+ let rows=''
+ for(const kind of [false,true]){
+ let block=''
+ list.forEach((c,i)=>{
+ if(!!c.book!==kind)return
+ const p=schedule(c,openedOn),u=kind?'쪽':'강',frozen=fixed(c)
+ if(lock?!frozen:(!p.left||c.start>openedOn))return
+ const min=0,max=p.left+p.now
+ block+='<label class="goalRow"><span>'+escapeName(c.course)+'<small>오늘 완료 '+p.now+u+(lock?'':' · 추천 '+p.goal+u)+'</small></span><input aria-label="'+(i+1)+'번째 목표" data-index="'+i+'" type="number" inputmode="numeric" min="'+min+'" max="'+max+'" required value="'+(frozen?.target??Math.max(min,p.goal))+'" '+(lock?'disabled':'')+'>'+u+'</label>'
+ })
+ if(block)rows+='<h3>'+(kind?'문제집':'강의')+'</h3>'+block
+ }
+ $('goalRows').innerHTML=rows||'<p>시작일이 지난 미완료 학습을 먼저 추가해 주세요.</p>'
+ $('confirmGoal').hidden=!!lock||!rows
+ $('goalDialog').showModal()
+}
+document.getElementById('goalForm').onsubmit=async e=>{
+ e.preventDefault()
+ if(locked()||openedOn!==today()||initial!==JSON.stringify(list)||localStorage.getItem(key)!==initial){$('goalDialog').close();read();render();return alert('학습 정보가 바뀌었어요. 다시 확인해 주세요.')}
+ const next=structuredClone(list),targets=[]
+ let left=false
+ next.forEach((c,i)=>c.goalId=openedOn+'-'+i)
+ for(const input of $('goalRows').querySelectorAll('input')){
+ const c=next[+input.dataset.index],target=+input.value
+ targets.push({id:c.goalId,target})
+ if(target>(c.log[openedOn]||0))left=true
+ }
+ const rest=targets.every(x=>x.target===0)
+ const warning=rest?'모두 0으로 설정하면 오늘은 보상 없는 휴식일이에요.':!left?'이미 달성한 분량만 설정하면 오늘 보상은 지급되지 않아요.':'0으로 정한 항목은 보상 조건에서 제외돼요.'
+ if(!confirm(warning+' 자정까지 변경할 수 없어요. 확정할까요?'))return
+ if(!left&&!rest)targets[0].alreadyDone=true
+ try{
+ if(!await persist(next,{...extra,date:openedOn,targets}))return;$('goalDialog').close();render()
+ }catch{read();render();alert('저장 공간을 확인해 주세요.')}
+}
+function safeChange(next){
+ const lock=locked()
+ if(!lock)return true
+ if(localStorage.getItem(key)!==JSON.stringify(list))return false
+ return lock.every(x=>{
+ const old=list.find(c=>c.goalId===x.id),c=next.find(c=>c.goalId===x.id)
+ return c&&old&&c.course===old.course&&c.total===old.total&&c.base===old.base&&c.due===old.due&&c.start===old.start&&c.book===old.book&&JSON.stringify(c.days)===JSON.stringify(old.days)
+ })
+}
+window.addEventListener('storage',e=>{if(e.key?.startsWith(storageKey+'.goal.')){read();render()}})
+
+
+const $=id=>document.getElementById(id), key=storageKey, f=$('form').elements
+let list=[], date=today(), selected=day(date), month=false,  editing=-1
+const paths={clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',plus:'M12 5v14M5 12h14',gear:'M10 2h4l.8 2.6 2 .9 2.6-.9 2 3.6-2 2v3.6l2 2-2 3.6-2.6-.9-2 .9L14 22h-4l-.8-2.6-2-.9-2.6.9-2-3.6 2-2v-3.6l-2-2 2-3.6 2.6.9 2-.9Z M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0',play:'M3 6Q3 4 5 4H19Q21 4 21 6V17Q21 19 19 19H5Q3 19 3 17Z M10 8.5l5 3-5 3Z',edit:'M4 16L17 3l4 4L8 20l-5 1Z M14 6l4 4',calendar:'M3 5h18v16H3Z M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2',check:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7',chart:'M4 20v-6m7 6V9m7 11V4'}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
+document.querySelectorAll('i').forEach(i=>i.outerHTML=icon(i.dataset.icon))
+const escapeName=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;')
+function read(){
+ try{const data=JSON.parse(localStorage.getItem(key)||'[]');if(!valid(data))throw Error();list=data}
+ catch{alert('저장된 데이터를 읽지 못했어요. 브라우저 저장 권한과 백업을 확인해 주세요.')}
+}
+async function commit(next){
+ try{if(!safeChange(next))return alert("확정한 계획은 오늘 변경할 수 없어요. 다른 창에서 변경했다면 새로고침해 주세요.");if(!valid(next))throw Error();if(cloud)return await pushData(next);localStorage.setItem(key,JSON.stringify(next))}
+ catch{alert('저장하지 못했어요. 입력값과 브라우저 저장 공간을 확인하세요.');return false}
+ list=next;render();return true
+}
+function tabs(id,labels,active,change){
+ $(id).innerHTML=labels.map((s,i)=>'<button aria-pressed="'+(i===+active)+'">'+s+'</button>').join('')
+ Array.from($(id).children).forEach((b,i)=>b.onclick=()=>{change(!!i);render()})
+}
+const percent=(a,b)=>b?(a===b?100:Math.floor(a*100/b)):0
+const bar=n=>'<div class="track"><div style="width:'+n+'%"></div></div>'
+let filter=0,book=false,logBook=false
+function render(){
+ date=today()
+ $('date').textContent=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'})
+ const labels=['강의','문제집']
+ $('stats').innerHTML='<div class="labels"><b></b><b>오늘 목표</b><b>오늘 완료</b><b>남은 양</b><b>진도율</b></div>'+labels.map((label,j)=>{
+ const group=list.filter(c=>!!c.book===!!j),p=group.map(c=>plan(c,date))
+ const rate=percent(sum(p.map(x=>x.count)),sum(group.map(c=>c.total)))
+ const values=['goal','now','remaining'].map(field=>sum(p.map(x=>x[field])))
+ return '<div class="metrics"><b>'+label+'</b>'+[...values,rate].map((n,i)=>'<strong>'+n+'<em>'+(i===3?'%':j?'쪽':'강')+'</em></strong>').join('')+'</div>'+bar(rate)
+ }).join('')
+ const filters=['전체','강의','문제집','완료']
+ $('filters').innerHTML=filters.map((s,i)=>'<button aria-pressed="'+(filter===i)+'">'+s+'</button>').join('')
+ Array.from($('filters').children).forEach((b,i)=>b.onclick=()=>{filter=i;render()})
+ tabs('logs',labels,logBook,v=>logBook=v)
+ tabs('views',['주간','달력'],month,v=>{month=v;selected=day(date)})
+ const groups=[[],[]]
+ list.forEach((c,i)=>{
+ const book=!!c.book,unit=book?'쪽':'강'
+ if(filter===1&&book||filter===2&&!book)return
+ const {left,count,diff,slots,pace,goal,remaining,now}=plan(c,date)
+ const future=c.start>date
+ if((filter===3)!==!left)return
+ const tag=!left?(book?'완료':'완강'):diff===0?'D-Day':diff>0?'D-'+diff:'D+'+(-diff)
+ const info=locked()&&left?(goal?(remaining?'<mark>오늘 '+remaining+unit+' 더'+(book?' 풀기':' 수강')+'</mark>':'<mark>오늘 목표 달성!</mark>'):'오늘 목표에서 제외됨'):!left?'학습 완료':!slots?'목표일 또는 학습 요일을 조정해 주세요':future?'시작 예정 · 학습일마다 '+pace+unit:!goal?'오늘은 휴식일 · 학습일마다 '+pace+unit:remaining?(book?'목표일까지 풀려면':'목표일까지 완강하려면')+'<br><mark>오늘 '+remaining+unit+(remaining<goal?' 더':'')+(book?' 풀기':' 수강')+'</mark>':'<mark>오늘 목표 달성!</mark>'
+ const detail=left&&goal&&(slots||locked())?'<small>오늘 목표 '+goal+unit+' 중 '+now+unit+' 완료'+(book&&remaining?' · '+(count+remaining)+'쪽까지':'')+'</small>':''
+ groups[+book].push(`<article><div class="row"><b>${escapeName(c.course)}</b><button aria-label="계획 수정" data-edit="${i}">${icon('edit')}</button></div>
+ <small>${c.start?c.start+' ~ ':''}${c.due} · <mark>${tag}</mark></small>
+ <div class="row progress"><small>총 ${c.total}${unit} · 완료 ${count}${unit} · 남은 ${left}${unit}</small><mark>${percent(count,c.total)}%</mark></div>${bar(percent(count,c.total))}
+ <div class="row controls ${book?"book":""}"><div class="daily">${info}${detail}</div><button data-minus="${i}" ${count?'':'disabled'}>−1${unit}</button>${book&&left?'<button data-page="'+i+'">쪽수 입력</button>':""}<button class="primary" data-plus="${i}" ${left?'':'disabled'}>+1${unit}</button></div></article>`)
+ })
+ $('courses').innerHTML=groups.map((items,j)=>items.length?'<div class="cluster"><h3>'+labels[j]+' <mark>'+items.length+'</mark></h3>'+items.join('')+'</div>':'').join('')||
+ '<div class="empty"><div>'+icon(filter===3?'check':'play')+'</div><b>'+(filter===3?'완료한 학습이 없어요':'진행 중인 학습이 없어요')+'</b>'+(filter===3?'':'<button id="first">＋ 학습 추가하기</button>')+'</div>'
+ if($('first'))$('first').onclick=chooseStudy
+ historyView();syncCard();goalBar()
+}
+function historyView(){
+ const group=list.filter(c=>!!c.book===logBook),u=logBook?'쪽':'강'
+ const daily=n=>sum(group.map(c=>c.log[iso(n)]||0))
+ const d=new Date(selected*86400000),y=d.getUTCFullYear(),m=d.getUTCMonth()
+ const start=month?Date.UTC(y,m,1)/86400000:selected-(weekday(selected)+6)%7
+ const size=month?Date.UTC(y,m+1,1)/86400000-start:7
+ const nums=Array.from({length:size},(_,i)=>daily(start+i)),max=Math.max(1,...nums)
+ const label=n=>iso(n).slice(5).replace('-','.')
+ const heading=month?y+'년 '+(m+1)+'월':label(start)+' – '+label(start+6)
+ let html=`<div class="row period"><button id="prev" aria-label="이전">‹</button><button id="current" title="오늘로 이동">${heading}</button><button id="next" aria-label="다음">›</button></div>`
+ if(month)html+='<div class="calendar">'+[...'월화수목금토일'].map(s=>'<small>'+s+'</small>').join('')+'<div></div>'.repeat((weekday(start)+6)%7)
+ else html+='<div class="week">'
+ html+=nums.map((v,i)=>{
+ const n=start+i
+ return `<button data-day="${n}" class="${n===selected?'picked':''} ${iso(n)===date?'today':''}" aria-label="${iso(n)} ${v}${u}">${month?(i+1)+'<small>'+(v?v+u:'')+'</small>':'<small>'+v+'</small><div style="height:'+(5+v/max*78)+'px"></div><span>'+names[weekday(n)]+'</span>'}</button>`
+ }).join('')+'</div>'
+ $('history').innerHTML=html+'<div class="row summary">'+(month?'월간':'주간')+' 합계<mark>'+sum(nums) +u+'</mark></div><details '+(month||selected!==day(date)?'open':'')+'><summary>'+label(selected)+' 학습 기록 · '+daily(selected) +u+'</summary>'+ (group.filter(c=>c.log[iso(selected)]).map(c=>'<p>'+escapeName(c.course)+' · '+c.log[iso(selected)] +u+'</p>').join('')||'<p>학습 기록이 없어요.</p>')+'</details>'
+ const move=v=>{selected=v?(month?Date.UTC(y,m+v,1)/86400000:selected+7*v):day(date);historyView()}
+ $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('current').onclick=()=>move(0)
+ document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selected=+b.dataset.day;historyView();$('history').querySelector('details').open=true})
+}
+function edit(i){
+
+ if(i>=0&&fixed(list[i]))return alert("오늘 목표로 확정한 계획은 내일부터 수정할 수 있어요.");if(i>=0)book=!!list[i].book
+ editing=i
+ const c=list[i]
+ $('title').textContent=(book?'문제집':'강의')+(c?' 수정':' 추가')
+ $('nameLabel').textContent=book?'문제집 이름':'강의 이름'
+ f.course.placeholder=book?'문제집 이름을 입력하세요':'강의 이름을 입력하세요'
+ $('totalLabel').textContent=book?'목표 쪽수':'전체 강의 수'
+ $('baseLabel').textContent=book?'푼 쪽수 (어디까지)':'수강한 강의 수'
+ $('dueLabel').textContent=book?'목표 완료일':'목표 완강일'
+ f.start.value=c?.start||[today(),c?.due,...Object.keys(c?.log||{})].filter(Boolean).sort()[0]
+ $('remove').hidden=!c
+ f.course.value=c?.course||''
+ f.total.value=c?.total||''
+ f.base.value=c?done(c):0
+ f.base.max=f.total.value||999999
+ f.due.value=c?.due||''
+ $('days').innerHTML=[1,2,3,4,5,6,0].map(n=>'<label><input type="checkbox" value="'+n+'" '+(!c||c.days.includes(n)?'checked':'')+'><span>'+names[n]+'</span></label>').join('')
+ $('editor').showModal()
+}
+f.total.oninput=()=>f.base.max=f.total.value||999999
+$('form').onsubmit=async e=>{
+ e.preventDefault()
+ if(f.start.value>f.due.value)return alert("목표일은 시작일과 같거나 이후여야 해요.")
+ const days=Array.from(document.querySelectorAll('#days :checked'),b=>+b.value)
+ if(!days.length)return alert('학습 요일을 선택해 주세요.')
+ const next=structuredClone(list), c=next[editing]||{base:0,log:{}}
+ const change=+f.base.value-done(c)
+ if(change<0)subtract(c,-change)
+ else c.base+=change
+ Object.assign(c,{book,start:f.start.value,days,total:+f.total.value,course:f.course.value.trim(),due:f.due.value})
+ if(editing<0)next.push(c)
+ if(done(c)===c.total)filter=3
+ else if(filter===3||editing<0)filter=0
+  if(i<0&&!cloud&&!confirm('현재 기기 저장 모드입니다. 이 계획은 다른 기기와 동기화되지 않아요. 동기화하려면 취소 후 전용 링크를 열어 주세요. 이 기기에만 등록할까요?'))return
+ if(await commit(next))$('editor').close()
+}
+$('remove').onclick=async()=>{
+ if(!confirm('이 계획과 학습 기록을 모두 삭제할까요?'))return
+ const next=list.slice();next.splice(editing,1)
+ if(await commit(next))$('editor').close()
+}
+$('courses').onclick=async e=>{
+ const b=e.target.closest('button')?.dataset
+ if(!b)return
+ if('edit'in b)return edit(+b.edit)
+ const next=structuredClone(list),c=next[b.plus??b.minus??b.page]
+ if(!c)return
+ if(b.minus!==undefined&&fixed(c)&&!(c.log[today()]||0))return alert("확정한 계획에서는 오늘 기록만 차감할 수 있어요.")
+ if('page'in b){
+ const before=done(c),answer=prompt('몇 쪽까지 풀었나요? 현재 '+before+'쪽 / 목표 '+c.total+'쪽')
+ if(answer===null)return
+ const value=Number(answer)
+ if(!Number.isInteger(value)||value<=before||value>c.total)return alert((before+1)+'부터 '+c.total+' 사이의 쪽수를 입력하세요.')
+ const k=today();c.log[k]=(c.log[k]||0)+value-before
+ }else if('plus'in b){const k=today();c.log[k]=(c.log[k]||0)+1}
+ else subtract(c,1)
+ if(done(c)===c.total)filter=3
+ else if(filter===3)filter=0
+ if(await commit(next)&&('plus' in b||'page' in b))checkReward()
+}
+function chooseStudy(){$('choose').showModal()}
+$('add').onclick=chooseStudy
+;['lecture','workbook'].forEach((id,i)=>$(id).onclick=()=>{$('choose').close();book=!!i;edit(-1)})
+$('settings').onclick=()=>$('prefs').showModal()
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close())
+$('backup').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(list)],{type:'application/json'}))
+ a.download='studyon-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('restore').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ const file=e.target.files[0];e.target.value=''
+ if(!file)return
+ try{
+ const data=JSON.parse(await file.text())
+ if(!valid(data))throw Error()
+ if(confirm(data.length+'개 계획으로 현재 데이터를 모두 교체할까요?')){filter=0;if(await commit(data))$('prefs').close()}
+ }catch{alert('올바른 뚜터디온 백업 파일을 선택하세요.')}
+}
+function refresh(){if(today()!==date){selected=day(today());render()}}
+setInterval(refresh,15000);window.addEventListener('focus',refresh)
+window.addEventListener('storage',e=>{if(!cloud&&e.key===key){$('editor').close();read();render()}})
+boot()
 
 
 
 
 
-
+$('garden').src='garden9.html'
+</script></html>
