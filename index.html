@@ -75,7 +75,7 @@ input[type=date]{min-width:0;min-height:46px;appearance:none}
 #dailyWin [hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){#dailyWin[open]{animation:winIn .3s ease-out}@keyframes winIn{from{opacity:0;transform:translateY(15px) scale(.96)}}}
 #goalBar{margin:12px 0 0;background:white;border-radius:14px;padding:9px 14px;border:1px solid #e4ebf4}#setGoal{color:#2464d5;background:#edf4ff;font-size:13px;flex:none}#goalStatus{font-size:13px;color:#425776}#goalDialog{max-height:88dvh;overflow:auto}#goalDialog h3{font-size:15px;color:#2464d5;margin:16px 0 0}.goalRow{display:flex;gap:9px;align-items:center;margin:8px 0}.goalRow span{display:block;flex:1;overflow-wrap:anywhere}.goalRow small{display:block;font-weight:400;margin-top:4px}.goalRow input{width:94px;margin:0}#confirmGoal{width:100%}#goalDialog p{font-size:14px}
-@media(max-width:600px){#goalBar{gap:5px;padding:8px}#goalStatus{font-size:12px}.goalRow input{font-size:16px;width:73px}#dock{padding-bottom:env(safe-area-inset-bottom)}main.wrap{padding-bottom:calc(82px + env(safe-area-inset-bottom))}}.goalRow small{flex-shrink:0}.goalRow span{min-width:0}#goalDialog{overscroll-behavior:contain}#goalRows h3{border-bottom:1px solid #eaf0f7;padding-bottom:6px}</style>
+@media(max-width:600px){#goalBar{gap:5px;padding:8px}#goalStatus{font-size:12px}.goalRow input{font-size:16px;width:73px}#dock{padding-bottom:env(safe-area-inset-bottom)}main.wrap{padding-bottom:calc(82px + env(safe-area-inset-bottom))}}.goalRow small{flex-shrink:0}.goalRow span{min-width:0}#goalDialog{overscroll-behavior:contain}#goalRows h3{border-bottom:1px solid #eaf0f7;padding-bottom:6px}.daily .personal{margin-top:7px;font-size:15px;font-weight:700;color:#16765b}.controls .daily{min-width:0;overflow-wrap:anywhere}</style>
 <header><div class="row wrap"><strong><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#377bff"/><path fill="#bfdcff" d="M6 9q6 0 10 3v14q-4-3-10-3"/><path fill="white" d="M28 8q-6 0-10 4v14q4-3 10-3"/></svg>뚜터디온</strong><div class="row"><small id="state" role="status">연결 중</small><button id="settings"><i data-icon="gear"></i>설정</button></div></div></header>
 <main class="wrap">
 <div class="row heading"><div><div id="date"></div><h1>오늘의 학습</h1></div><button class="primary" id="add"><i data-icon="plus"></i>학습 추가</button></div>
@@ -443,12 +443,18 @@ function render(){
  list.forEach((c,i)=>{
  const book=!!c.book,unit=book?'쪽':'강'
  if(filter===1&&book||filter===2&&!book)return
- const {left,count,diff,slots,pace,goal,remaining,now}=plan(c,date)
+ const {left,count,diff,slots,pace,goal,remaining,now}=schedule(c,date)
  const future=c.start>date
  if((filter===3)!==!left)return
  const tag=!left?(book?'완료':'완강'):diff===0?'D-Day':diff>0?'D-'+diff:'D+'+(-diff)
- const info=locked()&&left?(goal?(remaining?'<mark>오늘 '+remaining+unit+' 더'+(book?' 풀기':' 수강')+'</mark>':'<mark>오늘 목표 달성!</mark>'):'오늘 목표에서 제외됨'):!left?'학습 완료':!slots?'목표일 또는 학습 요일을 조정해 주세요':future?'시작 예정 · 학습일마다 '+pace+unit:!goal?'오늘은 휴식일 · 학습일마다 '+pace+unit:remaining?(book?'목표일까지 풀려면':'목표일까지 완강하려면')+'<br><mark>오늘 '+remaining+unit+(remaining<goal?' 더':'')+(book?' 풀기':' 수강')+'</mark>':'<mark>오늘 목표 달성!</mark>'
- const detail=left&&goal&&(slots||locked())?'<small>오늘 목표 '+goal+unit+' 중 '+now+unit+' 완료'+(book&&remaining?' · '+(count+remaining)+'쪽까지':'')+'</small>':''
+ const info=!left?'학습 완료':!slots?'목표일 또는 학습 요일을 조정해 주세요':future?'시작 예정 · 학습일마다 '+pace+unit:!goal?'오늘은 휴식일 · 학습일마다 '+pace+unit:remaining?(book?'목표일까지 풀려면':'목표일까지 완강하려면')+'<br><mark>오늘 '+remaining+unit+(remaining<goal?' 더':'')+(book?' 풀기':' 수강')+'</mark>':'<mark>오늘 추천량 완료!</mark>'
+ const target=fixed(c)?.target
+ const progress=(amount,label)=>'<small>'+label+' '+amount+unit+' 중 '+now+unit+' 완료'+(book&&amount>now?' · '+(count+amount-now)+'쪽까지':'')+'</small>'
+ let detail=left&&goal&&slots?progress(goal,'오늘 추천량'):''
+ if(left&&target!==undefined){
+   const line=!target?'오늘 목표에서 제외됨':target>now?'오늘 목표 달성까지 '+(target-now)+unit:'오늘 목표 달성!'
+   detail+='<div class="personal">'+line+'</div>'+(target?progress(target,'오늘 목표'):'')
+ }
  groups[+book].push(`<article><div class="row"><b>${escapeName(c.course)}</b><button aria-label="계획 수정" data-edit="${i}">${icon('edit')}</button></div>
  <small>${c.start?c.start+' ~ ':''}${c.due} · <mark>${tag}</mark></small>
  <div class="row progress"><small>총 ${c.total}${unit} · 완료 ${count}${unit} · 남은 ${left}${unit}</small><mark>${percent(count,c.total)}%</mark></div>${bar(percent(count,c.total))}
