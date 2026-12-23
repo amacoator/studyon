@@ -75,7 +75,19 @@ input[type=date]{min-width:0;min-height:46px;appearance:none}
 #dailyWin [hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){#dailyWin[open]{animation:winIn .3s ease-out}@keyframes winIn{from{opacity:0;transform:translateY(15px) scale(.96)}}}
 #goalBar{margin:12px 0 0;background:white;border-radius:14px;padding:9px 14px;border:1px solid #e4ebf4}#setGoal{color:#2464d5;background:#edf4ff;font-size:13px;flex:none}#goalStatus{font-size:13px;color:#425776}#goalDialog{max-height:88dvh;overflow:auto}#goalDialog h3{font-size:15px;color:#2464d5;margin:16px 0 0}.goalRow{display:flex;gap:9px;align-items:center;margin:8px 0}.goalRow span{display:block;flex:1;overflow-wrap:anywhere}.goalRow small{display:block;font-weight:400;margin-top:4px}.goalRow input{width:94px;margin:0}#confirmGoal{width:100%}#goalDialog p{font-size:14px}
-@media(max-width:600px){#goalBar{gap:5px;padding:8px}#goalStatus{font-size:12px}.goalRow input{font-size:16px;width:73px}#dock{padding-bottom:env(safe-area-inset-bottom)}main.wrap{padding-bottom:calc(82px + env(safe-area-inset-bottom))}}.goalRow small{flex-shrink:0}.goalRow span{min-width:0}#goalDialog{overscroll-behavior:contain}#goalRows h3{border-bottom:1px solid #eaf0f7;padding-bottom:6px}.daily .personal{margin-top:7px;font-size:15px;font-weight:700;color:#16765b}.controls .daily{min-width:0;overflow-wrap:anywhere}</style>
+@media(max-width:600px){#goalBar{gap:5px;padding:8px}#goalStatus{font-size:12px}.goalRow input{font-size:16px;width:73px}#dock{padding-bottom:env(safe-area-inset-bottom)}main.wrap{padding-bottom:calc(82px + env(safe-area-inset-bottom))}}.goalRow small{flex-shrink:0}.goalRow span{min-width:0}#goalDialog{overscroll-behavior:contain}#goalRows h3{border-bottom:1px solid #eaf0f7;padding-bottom:6px}.daily .personal{margin-top:7px;font-size:15px;font-weight:700;color:#16765b}.controls .daily{min-width:0;overflow-wrap:anywhere}#goalDialog{width:min(460px,96vw);max-height:95dvh;padding:16px}
+#goalDialog h3{margin:10px 0 0;padding-bottom:4px}
+#goalDialog p{font-size:13px;margin:6px 0;color:#5e708a}
+#goalDialog .goalRow{margin:6px 0 4px;font-size:15px;gap:6px}
+#goalDialog .goalRow small{display:inline-block;font-size:12px;margin:0 0 0 6px;color:#60728d}
+#goalDialog input{width:76px;padding:5px;height:36px;text-align:center;font-size:16px}
+#goalDialog input:focus{outline:2px solid #3478fa}
+.forecast{font-size:13px;line-height:1.5;color:#405978;background:#eaf4ff;border-radius:8px;padding:4px 8px;word-break:keep-all;overflow-wrap:anywhere}
+.forecast b{color:#1760da}
+#goalDialog .tips{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#63748d;margin:9px 0;gap:5px}
+#goalDialog .tips button{font-size:12px;padding:6px;flex:none}
+@media(max-width:380px){#goalDialog{padding:12px}.forecast{font-size:12px}}
+</style>
 <header><div class="row wrap"><strong><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#377bff"/><path fill="#bfdcff" d="M6 9q6 0 10 3v14q-4-3-10-3"/><path fill="white" d="M28 8q-6 0-10 4v14q4-3 10-3"/></svg>뚜터디온</strong><div class="row"><small id="state" role="status">연결 중</small><button id="settings"><i data-icon="gear"></i>설정</button></div></div></header>
 <main class="wrap">
 <div class="row heading"><div><div id="date"></div><h1>오늘의 학습</h1></div><button class="primary" id="add"><i data-icon="plus"></i>학습 추가</button></div>
@@ -102,7 +114,7 @@ input[type=date]{min-width:0;min-height:46px;appearance:none}
 <dialog id="prefs"><div class="row"><h2>데이터 설정</h2><button data-close aria-label="닫기">✕</button></div>
 <button id="connect" hidden>전용 링크로 연결</button><button id="copy" hidden>비밀 링크 복사</button><p id="notice">백업과 복원은 학습 기록에만 적용돼요.</p>
 <p id="goalHelp" hidden>확정한 목표를 보호하기 위해 자정까지 학습 복원과 초기화가 잠겨 있어요.</p><button id="backup" class="primary">백업 파일 다운로드</button><button id="restore">백업 파일 복원</button><input hidden type="file" id="file" accept=".json"></dialog>
-<dialog id="goalDialog"><form id="goalForm"><div class="row"><h2 id="goalTitle"></h2><button type="button" onclick="$('goalDialog').close()">닫기</button></div><p id="goalText"></p><div id="goalRows"></div><p>모두 달성하면 잎 1개와 선택권 1장을 하루 한 번 받아요.</p><button type="button" onclick="showWin(true)">축하 팝업 미리보기</button><button class="primary" id="confirmGoal">오늘 목표 확정</button></form></dialog>
+<dialog id="goalDialog"><form id="goalForm"><div class="row"><h2 id="goalTitle"></h2><button type="button" onclick="$('goalDialog').close()">닫기</button></div><p id="goalText"></p><div id="goalRows"></div><div class="tips"><span>모두 달성하면 잎 1개와 선택권 1장</span><button type="button" onclick="showWin(true)">축하 팝업 미리보기</button></div><p id="lockNote">확정 후 자정까지 변경할 수 없어요. 모두 0이면 휴식일이에요.</p><button class="primary" id="confirmGoal">오늘 목표 확정</button></form></dialog>
 <iframe hidden title="더윤이의 작은 정원" id="garden"></iframe>
 <nav id="dock"><button onclick="page(0)" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>학습</button><button onclick="page(1)"><svg viewBox="0 0 24 24"><path d="M12 21v-7Q2 15 2 5q10 0 10 9 0-11 10-11 0 10-10 10M7 21h10"/></svg>정원</button><button onclick="page(2)"><svg viewBox="0 0 24 24"><path d="M3 5h18v16H3Z M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></svg>기록</button></nav>
 <dialog id="dailyWin" aria-labelledby="winTitle">
@@ -344,12 +356,22 @@ function goalBar(){
  $('goalHelp').hidden=!lock
 }
 let openedOn,initial
+function forecast(input){
+ const c=list[+input.dataset.index],box=input.closest('label').nextElementSibling
+ if(!c||!input.validity.valid){box.textContent='0부터 '+input.max+'까지 정수로 입력해 주세요.';return}
+ const p=schedule(c,openedOn),target=input.valueAsNumber,u=c.book?'쪽':'강'
+ const left=p.left-Math.max(0,target-p.now)
+ const slots=schedule(c,iso(day(openedOn)+1)).slots
+ const lead=target<=p.now&&p.now?'오늘 '+p.now+u+' 완료': '오늘 '+target+u+(c.book?' 풀이 시':' 수강 시')
+ const result=!left?(p.left?'오늘 학습 완료 예정':'학습 완료'):!slots?(c.due<openedOn?'목표일 지남 · '+left+u+' 남음':'남은 학습일 없음 · '+left+u+' 부족'):'남은 '+slots+'일간 하루 <b>'+Math.ceil(left/slots)+u+'씩</b>'
+ box.innerHTML=lead+' → '+result
+}
 function goalDialog(){
  openedOn=today()
  initial=JSON.stringify(list)
  const lock=locked()
  $('goalTitle').textContent=lock?'오늘 확정한 목표':'오늘 목표 설정'
- $('goalText').textContent=lock?'오늘 자정까지 목표가 유지돼요. 새로 추가한 계획은 내일부터 설정할 수 있어요.':'시작 예정인 학습도 미리 설정할 수 있어요. 0은 달성 조건에서 제외하고 모두 0이면 휴식일이에요. 확정 후에는 자정까지 변경할 수 없어요.'
+ $('goalText').textContent=lock?'오늘 자정까지 목표가 유지돼요. 새로 추가한 계획은 내일부터 설정할 수 있어요.':'오늘 목표를 바꾸면 남은 학습일의 추천량도 바뀌어요.'
  let rows='',available=0
  for(const kind of [false,true]){
  let block='',count=0
@@ -363,11 +385,16 @@ function goalDialog(){
  }
  available++
  const min=0,max=p.left+p.now
- block+='<label class="goalRow"><span>'+escapeName(c.course)+'<small>오늘 완료 '+p.now+u+(lock?'':c.start>openedOn?' · '+c.start+' 시작 예정':' · 추천 '+p.goal+u)+'</small></span><input aria-label="'+(i+1)+'번째 목표" data-index="'+i+'" type="number" inputmode="numeric" min="'+min+'" max="'+max+'" required value="'+(frozen?.target??Math.max(min,p.goal))+'" '+(lock?'disabled':'')+'>'+u+'</label>'
+ block+='<label class="goalRow"><span>'+escapeName(c.course)+'<small>추천 '+p.goal+u+(p.now?' · 완료 '+p.now+u:'')+'</small></span><input aria-label="'+(i+1)+'번째 목표" data-index="'+i+'" type="number" inputmode="numeric" min="'+min+'" max="'+max+'" required value="'+(frozen?.target??Math.max(min,p.goal))+'" '+(lock?'disabled':'')+'>'+u+'</label><div class="forecast" aria-live="polite"></div>'
  })
  if(block)rows+='<h3>'+(kind?'문제집':'강의')+' '+count+'개</h3>'+block
  }
  $('goalRows').innerHTML=rows||'<p>강의나 문제집을 먼저 추가해 주세요.</p>'
+ $('lockNote').hidden=!!lock||!available
+ for(const input of $('goalRows').querySelectorAll('input')){
+   forecast(input)
+   input.oninput=()=>forecast(input)
+ }
  $('confirmGoal').hidden=!!lock||!available
  $('goalDialog').showModal()
 }
