@@ -548,7 +548,7 @@ $('form').onsubmit=async e=>{
  if(editing<0)next.push(c)
  if(done(c)===c.total)filter=3
  else if(filter===3||editing<0)filter=0
-  if(i<0&&!cloud&&!confirm('현재 기기 저장 모드입니다. 이 계획은 다른 기기와 동기화되지 않아요. 동기화하려면 취소 후 전용 링크를 열어 주세요. 이 기기에만 등록할까요?'))return
+  if(editing<0&&!cloud&&!confirm('현재 기기 저장 모드입니다. 이 계획은 다른 기기와 동기화되지 않아요. 동기화하려면 취소 후 전용 링크를 열어 주세요. 이 기기에만 등록할까요?'))return
  if(await commit(next))$('editor').close()
 }
 $('remove').onclick=async()=>{
